@@ -115,47 +115,9 @@ function VRCSendMidi(a,b, c){
     soc.send(JSON.stringify([a, b, c]));
 }
 
-// ----------------------------
-// ---------- SYSTEN ----------
-// ----------------------------
-
-// ---------- Websocket Communication ----------
-
-function socketStart(firstTime = false){
-    if (firstTime){
-        connected = false;                          
-        alerts = true;
-    }
-    soc = new WebSocket('ws://localhost:8081');
-    soc.addEventListener('open', socketOpenListener);
-    soc.addEventListener('close', socketCloseListener);
-}
- 
-const socketOpenListener = (event) => {
-    if (alerts){
-        SAMMI.alert("VRCBridge CONNECTED!");
-    }
-    connected = true;
-
-    element = document.getElementById("VRCBridgeInfo")
-    element.style = "color:green;"
-    element.innerHTML = "Connected!"
-};
-
-const socketCloseListener = (event) => {
-    if (soc) {
-        if (connected){
-            if (alerts){
-                SAMMI.alert('VRCBridge Disconnected! Attempting to reconnect...');
-            }
-            
-            element = document.getElementById("VRCBridgeInfo")
-            element.style = "color:red;"
-            element.innerHTML = "Disconnected! Attempting to reconnect..."
-        }
-    }
-    setTimeout(socketStart, 1000)
-};
+[...]
+soc = new WebSocket('ws://localhost:8081');
+[...]
 
 ```
 
