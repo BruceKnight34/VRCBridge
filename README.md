@@ -185,4 +185,5 @@ subprocess.Popen(command, start_new_session=True)
 ## Thanks
 
 Original Icon from https://www.flaticon.com/
+
 Thank you to [Raqayeen](https://github.com/raqayeen) for helping me setup the extension to app communication
