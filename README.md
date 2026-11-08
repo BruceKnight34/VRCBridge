@@ -3,7 +3,7 @@
 A simple to use, minimal code solution for connecting SAMMI to VRChat.
 
 Built in Python and turned into an .exe with Pyinstaller (This used to trigger Antivirus software. Build it from source yourself if this bothers you)
-
+![Preview](https://github.com/[BruceKnight34]/[VRCBridge]/blob/[main]/preview.png?raw=true)
 ## Features
 
 + Setting Toggles On Any Avatar Through SAMMI
