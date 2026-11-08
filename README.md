@@ -119,21 +119,6 @@ function VRCSendMidi(a,b, c){
 // ---------- SYSTEN ----------
 // ----------------------------
 
-
-// ---------- Bridge Interaction ----------
-
-function ToggleAlerts(){
-    element = document.getElementById("VRCBridgeAlertButton")
-    if (alerts){
-        element.innerHTML = "Enable Alerts";
-        alerts = false;
-    }
-    else{
-        element.innerHTML = "Disable Alerts";
-        alerts = true;
-    }
-}
-
 // ---------- Websocket Communication ----------
 
 function socketStart(firstTime = false){
