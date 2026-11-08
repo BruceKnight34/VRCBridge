@@ -181,3 +181,7 @@ const socketCloseListener = (event) => {
 command = f'"{file_path}\\VRChat.exe" "--url=create?roomId={roomID}&hidden=true&name=BuildAndRun&url=file:///{world_path}" --watch-worlds --watch-avatars --no-vr --midi={MIDI}'
 subprocess.Popen(command, start_new_session=True)
 ```
+
+## Thanks
+
+Original Icon from https://www.flaticon.com/
