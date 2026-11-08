@@ -42,8 +42,9 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
 ## Instructions
 
 1. Open SAMMI and install a new extension from file --> "**VRCBridge SAMMI.sef**"
-2. Open **VRCBridge.exe**
-3. Use **New SAMMI Commands** To Interact With VRChat
+2. Open **SAMMI Bridge**
+3. Open **VRCBridge.exe**
+4. Use **New SAMMI Commands** To Interact With VRChat
 
 
 
