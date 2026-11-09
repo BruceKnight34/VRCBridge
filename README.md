@@ -17,29 +17,25 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
 + Human Made, No AI Code
 + No AI Integration
 
-### Setup: 
-
-+ World Control
-  1. Install [LoopBe1](https://www.nerds.de/en/loopbe1.html) (NOT LoobBe30 or other. Read what you download) or [LoopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html)
-  2. (For LoopMIDI) Set the name of your virtual MIDI device to "VRCBridge"
-  3. To listen for MIDI messages in your world check the official documentation [Link](https://creators.vrchat.com/worlds/udon/midi/realtime-midi/)
-
-+ Launching .vrcw in Offline Mode Without EAC
-  1. Put the VRCWLauncher next to VRChat.exe
-  2. (For LoopMIDI) Create a text file called "midi" ("midi.txt") next to VRCLauncher, and write "VRCBRidge" (without the quotes) inside of it
-  3. Set default app for .vrcw to the VRCWLauncher
-  4. Double click on any .vrcw file
-
-+ Toggle Controls
-  1. In VRChat, go to: Radial Menu >> **Options** >> **OSC** >> **Enabled**
-
 ## Instructions
 
 1. Open SAMMI and install a new extension from file --> "**VRCBridge SAMMI.sef**"
 2. Open **SAMMI Bridge**
 3. Open **VRCBridge.exe**
-4. Use **New SAMMI Commands** To Interact With VRChat
+4. In VRChat, go to: Radial Menu >> **Options** >> **OSC** >> **Enabled**
+5. Use **New SAMMI Commands** To Interact With VRChat
 
++ World Control
+  1. Install [LoopBe1](https://www.nerds.de/en/loopbe1.html) (**NOT LoobBe30** or other. Read what you download) or [LoopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html)
+  2. (For LoopMIDI) Set the name of your virtual MIDI device to "VRCBridge"
+  3. To listen for MIDI messages in your world check the official documentation [Link](https://creators.vrchat.com/worlds/udon/midi/realtime-midi/)
+
++ Launching .vrcw in Offline Mode Without EAC
+  1. Put the VRCWLauncher next to VRChat.exe
+  2. (For LoopMIDI) Create a text file called "midi" next to VRCLauncher, and write "VRCBRidge" (without the quotes) inside of it
+  3. Set default app for .vrcw to the VRCWLauncher
+  5. Double click on any .vrcw file
+  6. To find your [Build & Test](https://creators.vrchat.com/worlds/udon/using-build-test/) .vrcw files, go to "C:\Users\USER_NAME\AppData\LocalLow\VRChat\VRChat\Worlds"
 
 
 ## TLDR Code Preview
