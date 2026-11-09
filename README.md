@@ -29,6 +29,7 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
   1. Install [LoopBe1](https://www.nerds.de/en/loopbe1.html) (**NOT LoobBe30** or other. Read what you download) or [LoopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html)
   2. (For LoopMIDI) Set the name of your virtual MIDI device to "VRCBridge"
   3. To listen for MIDI messages in your world check the official documentation [Link](https://creators.vrchat.com/worlds/udon/midi/realtime-midi/)
+  4. You can use a custom MIDI device instead of LoopMIDI/LoopBe1 by making a "midi.txt" file next to the .exe and writing a word from the midi device's name inside 
 
 + Launching .vrcw in Offline Mode Without EAC
   1. Put the VRCWLauncher next to VRChat.exe
