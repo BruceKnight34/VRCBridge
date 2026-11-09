@@ -17,12 +17,6 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
 + Human Made, No AI Code
 + No AI Integration
 
-## Requirements
-
-### Software:
-+ For Setting Avatar Toggles: **OSC Toggled ON** In VRChat
-+ For World Control: **LoopBe1**(Default), or **LoopMINI**
-
 ### Setup: 
 
 + World Control
