@@ -2,7 +2,7 @@
 
 A simple to use, minimal code solution for connecting SAMMI to VRChat.
 
-Built in Python and turned into an .exe with Pyinstaller (This used to trigger Antivirus software. Build it from source yourself if this bothers you)
+Built in Python and made into an .exe with Pyinstaller
 ![Preview](https://github.com/BruceKnight34/VRCBridge/blob/main/preview.png?raw=true)
 ## Features
 
@@ -22,8 +22,8 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
 1. Open SAMMI and install a new extension from file --> "**VRCBridge SAMMI.sef**"
 2. Open **SAMMI Bridge**
 3. Open **VRCBridge.exe**
-4. In VRChat, go to: Radial Menu >> **Options** >> **OSC** >> **Enabled**
-5. Use **New SAMMI Commands** To Interact With VRChat
+5. In VRChat, go to: Radial Menu >> **Options** >> **OSC** >> **Enabled**
+6. Use **New SAMMI Commands** To Interact With VRChat
 
 + World Control
   1. Install [LoopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html) or [LoopBe1](https://www.nerds.de/en/loopbe1.html) (**NOT LoobBe30** or other. Read what you download)
