@@ -26,7 +26,7 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
 5. Use **New SAMMI Commands** To Interact With VRChat
 
 + World Control
-  1. Install [LoopBe1](https://www.nerds.de/en/loopbe1.html) (**NOT LoobBe30** or other. Read what you download) or [LoopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html)
+  1. Install [LoopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html) or [LoopBe1](https://www.nerds.de/en/loopbe1.html) (**NOT LoobBe30** or other. Read what you download)
   2. (For LoopMIDI) Set the name of your virtual MIDI device to "VRCBridge"
   3. To listen for MIDI messages in your world check the official documentation [Link](https://creators.vrchat.com/worlds/udon/midi/realtime-midi/)
   4. You can use a custom MIDI device instead of LoopMIDI/LoopBe1 by making a "midi.txt" file next to the .exe and writing a word from the midi device's name inside 
@@ -38,8 +38,14 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
   5. Double click on any .vrcw file
   6. To find your [Build & Test](https://creators.vrchat.com/worlds/udon/using-build-test/) .vrcw files, go to "C:\Users\USER_NAME\AppData\LocalLow\VRChat\VRChat\Worlds"
 
+## Consider Supporting
+This app is and will always remain free. If you like it, consider checking out some of my other stuff!
+[![Jinxxy Store](https://github.com/BruceKnight34/VRCBridge/blob/main/PreviewStore.png?raw=true)](https://jinxxy.com/BruceKnight/products)
+
 ## Thanks
 
 Original Icon from https://www.flaticon.com/
 
 Thank you to [Raqayeen](https://github.com/raqayeen) for helping me setup the extension to app communication
+
+Thank you to [Polar Pop](https://www.twitch.tv/the_polar_pop) for testing it on his streams
