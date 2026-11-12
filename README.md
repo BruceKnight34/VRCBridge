@@ -40,7 +40,8 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
 
 ## Consider Supporting
 This app is and will always remain free. If you like it, consider checking out some of my other stuff!
-[![Jinxxy Store](https://github.com/BruceKnight34/VRCBridge/blob/main/PreviewStore.png?raw=true)](https://jinxxy.com/BruceKnight/products)
+
+[![Jinxxy Store](https://github.com/BruceKnight34/VRCBridge/blob/main/previewStore.png?raw=true)](https://jinxxy.com/BruceKnight/products)
 
 ## Thanks
 
