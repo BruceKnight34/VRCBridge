@@ -31,11 +31,11 @@ Built in Python and turned into an .exe with Pyinstaller (This used to trigger A
   3. To listen for MIDI messages in your world check the official documentation [Link](https://creators.vrchat.com/worlds/udon/midi/realtime-midi/)
   4. You can use a custom MIDI device instead of LoopMIDI/LoopBe1 by making a "midi.txt" file next to the .exe and writing a word from the midi device's name inside 
 
-+ Launching .vrcw in Offline Mode Without EAC
++ Launching .vrcw World in Offline Mode Without EAC
   1. Put the VRCWLauncher next to VRChat.exe
   2. (For LoopMIDI) Create a text file called "midi" next to VRCLauncher, and write "VRCBRidge" (without the quotes) inside of it
   3. Set default app for .vrcw to the VRCWLauncher
-  5. Double click on any .vrcw file
+  5. Double click on any .vrcw file to load into that VRChat world in offline mode without EAC
   6. To find your [Build & Test](https://creators.vrchat.com/worlds/udon/using-build-test/) .vrcw files, go to "C:\Users\USER_NAME\AppData\LocalLow\VRChat\VRChat\Worlds"
 
 ## Consider Supporting
