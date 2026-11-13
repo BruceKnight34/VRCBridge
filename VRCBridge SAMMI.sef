@@ -54,17 +54,17 @@ SAMMI.extCommand('VRCBridge: Dolly Play Delayed', 3355443, 52, {
 // ---------- MIDI ----------
 
 SAMMI.extCommand('VRCBridge: MIDI Press Note', 3355443, 52, {
-    channel: ['Channel (0-16)', 14, "0"],
+    channel: ['Channel (0-15)', 14, "0"],
     number: ['Number (0-127)', 14, "0"],
     velocity: ['Velocity (0-127)', 14, "0"]
 });
 SAMMI.extCommand('VRCBridge: MIDI Release Note', 3355443, 52, {
-    channel: ['Channel (0-16)', 14, "0"],
+    channel: ['Channel (0-15)', 14, "0"],
     number: ['Number (0-127)', 14, "0"],
     velocity: ['Velocity (0-127)', 14, "0"]
 });
 SAMMI.extCommand('VRCBridge: MIDI CC Message', 3355443, 52, {
-    status: ['Status (0-127)', 14, "125"],
+    status: ['Status (0-15)', 14, "125"],
     control: ['Control (0-127)', 14, "0"],
     value: ['Value (0-127)', 14, "0"]
 });
@@ -141,17 +141,17 @@ function VRCBridge_Main(){
 
     sammiclient.on('VRCBridge: MIDI Press Note', (payload) => {
         console.log("Command triggered", payload);
-        VRCSendMidi(144 + parseInt(payload.Data.channel), payload.Data.number, payload.Data.velocity);
+        VRCSendMidi(144, payload.Data.channel, payload.Data.number, payload.Data.velocity);
     });
 
     sammiclient.on('VRCBridge: MIDI Release Note', (payload) => {
         console.log("Command triggered", payload);
-        VRCSendMidi(128 + parseInt(payload.Data.channel), payload.Data.number, payload.Data.velocity);
+        VRCSendMidi(128, payload.Data.channel, payload.Data.number, payload.Data.velocity);
     });
 
     sammiclient.on('VRCBridge: MIDI CC Message', (payload) => {
         console.log("Command triggered", payload);
-        VRCSendMidi(payload.Data.status, payload.Data.control, payload.Data.value);
+        VRCSendMidi(176, payload.Data.status, payload.Data.control, payload.Data.value);
     });
 
 }
@@ -188,7 +188,14 @@ function VRCSendOSC(parameter,value,type){
     soc.send(JSON.stringify([parameter, VariableValue, type]));
 }
 
-function VRCSendMidi(a,b, c){
+function VRCSendMidi(offset, a, b, c){
+    a = parseInt(a);
+    a = Math.max(0, Math.min(a, 15)) + offset
+    b = parseInt(b);
+    b = Math.max(0, Math.min(b, 127))
+    c = parseInt(c);
+    c = Math.max(0, Math.min(c, 127))
+    
     console.log("Sending MIDI", a,b,c);
     soc.send(JSON.stringify([a, b, c]));
 }
