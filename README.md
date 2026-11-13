@@ -3,14 +3,17 @@
 A simple to use, minimal code solution for connecting SAMMI to VRChat.
 
 Built in Python and made into an .exe with Pyinstaller
-![Preview](https://github.com/BruceKnight34/VRCBridge/blob/main/preview.png?raw=true)
+![Preview](https://github.com/BruceKnight34/VRCBridge/blob/main/Images/preview.png?raw=true)
 ## Features
 
-+ Setting Toggles On Any Avatar Through SAMMI
++ Setting Toggles On Any Avatar
 + Sending Any OSC Messages To VRChat
++ Import/Play/Stop Dolly
++ Changing Avatars
++ Setting Height
 + Sending MIDI Messages To World (Note ON, Note Off, CC)
 + Launch Any .vrcw World In Offline Mode Without EAC
-+ Automatic Re-Connecting And Crash Recovery
++ Automatic Re-Connecting In Case Of Crash
 + Portable (No Installation Required)
 + Extremely Simple
 + No Backdoors
@@ -41,7 +44,7 @@ Built in Python and made into an .exe with Pyinstaller
 ## Consider Supporting
 This app is and will always remain free. If you like it, consider checking out some of my other stuff!
 
-[![Jinxxy Store](https://github.com/BruceKnight34/VRCBridge/blob/main/previewStore.png?raw=true)](https://jinxxy.com/BruceKnight/products)
+[![Jinxxy Store](https://github.com/BruceKnight34/VRCBridge/blob/main/Images/previewStore.png?raw=true)](https://jinxxy.com/BruceKnight/products)
 
 ## Thanks
 
