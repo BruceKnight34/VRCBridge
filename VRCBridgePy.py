@@ -5,7 +5,7 @@ import json
 from time import localtime, strftime
 import rtmidi
 
-VERSION = 1.0
+VERSION = 1.1
 MATCH_MIDI = ["VRCBridge", "LoopBe", "LoopMIDI"]
 
 async def echo(websocket):
@@ -18,10 +18,26 @@ async def echo(websocket):
         
         # --- OSC Message ---
         if "/" in str(msg[0]):
-            print(f"[{now}] Sending OSC Message {str(msg)}")
             
             try:
-                osc_client.send_message(*msg)
+                match msg[2]:
+                    case "b":
+                        msg[1] = bool(msg[1])
+                    case "i":
+                        msg[1] = int(msg[1])
+                    case "f":
+                        msg[1] = float(msg[1])
+                    case "s":
+                        msg[1] = str(msg[1])
+                    case "p":
+                        msg[1] = str(msg[1])
+            except:
+                pass
+
+            print(f"[{now}] Sending OSC Message [{str(msg[0])}, {str(msg[1])}]")
+            
+            try:
+                osc_client.send_message(msg[0], msg[1])
             except Exception as e:
                 print("OSC Message could not be sent! " + str(e.args))
         
@@ -41,6 +57,7 @@ async def main():
     ## -- Global variables --
     global osc_client
     global midiout
+    global MATCH_MIDI
 
     ## -- Setup MIDI port --
     print("VRC Bridge by BruceKnight: Starting Server...")
@@ -48,6 +65,14 @@ async def main():
     midiout = rtmidi.MidiOut()
     available_ports = midiout.get_ports()
     portName = ""
+
+    ## -- Override MIDI Device --
+    try:
+        with open("midi.txt", "r") as file:
+            device = file.read()
+            MATCH_MIDI = [device]
+    except:
+        pass
 
     # Find first matching MIDI device name
     for midi in MATCH_MIDI:
@@ -75,10 +100,8 @@ async def main():
             del midiout
 
 
-
     ## -- Setup VRC OSC Client --
     osc_client = vrc_client()
-
 
 
     ## -- Setup SAMMI websocket server --
@@ -96,4 +119,3 @@ async def main():
         raise e
 
 asyncio.run(main())
-
