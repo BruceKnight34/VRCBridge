@@ -1,107 +1,35 @@
-import asyncio
-from vrchat_oscquery.common import vrc_client
-from websockets.asyncio.server import serve
-import json
-from time import localtime, strftime
-import rtmidi
+import os
+import sys
+import subprocess
+import random
 
-VERSION = 1.0
-MATCH_MIDI = ["VRCBridge", "LoopBe", "LoopMIDI"]
+MIDI = "LoopBe"
 
-async def echo(websocket):
-    global osc_client
-    global midiout
+try:
+    with open("midi.txt", "r") as file:
+        device = file.read()
+        MIDI = device
 
-    async for message in websocket:
-        now = strftime("%I:%M:%S %p", localtime())
-        msg = json.loads(message)
-        
-        # --- OSC Message ---
-        if "/" in str(msg[0]):
-            print(f"[{now}] Sending OSC Message {str(msg)}")
-            
-            try:
-                osc_client.send_message(*msg)
-            except Exception as e:
-                print("OSC Message could not be sent! " + str(e.args))
-        
-        # --- MIDI Message ---
-        else:
-            midi = [int(msg[0]), int(msg[1]), int(msg[2])]
-            print(f"[{now}] Sending MIDI Message {str(msg)}")
-            
-            try:
-                midiout.send_message(midi)
-            except Exception as e:
-                print("MIDI Message could not be sent! " + str(e.args))
+except:
+    pass
+print("Midi Device Name Search: " + MIDI)
+
+if getattr(sys, 'frozen', False):
+    file_path = os.path.dirname(sys.executable)
+else:
+    file_path = os.path.realpath(os.path.dirname(__file__))
 
 
-async def main():
+if (len(sys.argv) > 1):
+    world_path = sys.argv[1]
+else:
+    print("Error: No world specified!")
+    sys.exit()
 
-    ## -- Global variables --
-    global osc_client
-    global midiout
-    global MATCH_MIDI
+roomID = ""
+for i in range(10):
+    roomID += str(random.randint(0,9))
 
-    ## -- Setup MIDI port --
-    print("VRC Bridge by BruceKnight: Starting Server...")
-    
-    midiout = rtmidi.MidiOut()
-    available_ports = midiout.get_ports()
-    portName = ""
-
-    ## -- Override MIDI Device --
-    try:
-        with open("midi.txt", "r") as file:
-            device = file.read()
-            MATCH_MIDI = [device]
-    except:
-        pass
-
-    # Find first matching MIDI device name
-    for midi in MATCH_MIDI:
-        matched = midi
-        portName = next((x for x in available_ports if midi.lower() in x.lower()), "")
-        if portName != "":
-            break
-
-    # No matching device found
-    if portName == "":
-        del midiout
-        print(f"No Virtual MIDI found! Sending MIDI messages will fail! Virtual MIDI device name must include ONE of these strings in its name: {str(MATCH_MIDI)} (NOT case sensitive)")
-        if available_ports:
-            print("Available MIDI Ports: " + str(available_ports))
-        else:
-            print("Available MIDI Ports: None")
-    
-    # Open port on MIDI device name
-    else:
-        try:
-            midiout.open_port(available_ports.index(portName))
-            print(f"MIDI port [{portName}] opened. Start vrchat with launch parameter '--midi={matched.lower()}' to receive MIDI messages")
-        except Exception as e:
-            print("MIDI port could not be opened! Check if other MIDI apps are running. Sending MIDI messages will fail! " + str(e.args))
-            del midiout
-
-
-
-    ## -- Setup VRC OSC Client --
-    osc_client = vrc_client()
-
-
-
-    ## -- Setup SAMMI websocket server --
-    server = await serve(echo, "localhost", 8081)
-    print(f"VRCBridge Server {VERSION} Started!")
-    try:
-        await server.serve_forever()
-    except KeyboardInterrupt:
-        print("VRCBridge Stopped!")
-        del midiout
-        return
-    except Exception as e:
-        del midiout
-        print("VRCBridge Encountered an error!")
-        raise e
-
-asyncio.run(main())
+command = f'"{file_path}\\VRChat.exe" "--url=create?roomId={roomID}&hidden=true&name=BuildAndRun&url=file:///{world_path}" --watch-worlds --watch-avatars --no-vr --midi={MIDI}'
+print (command)
+subprocess.Popen(command, start_new_session=True)
